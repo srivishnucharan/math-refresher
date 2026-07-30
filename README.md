@@ -1,36 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MathRefresher
 
-## Getting Started
+A calm, dark study site for refreshing school and college maths — short
+lessons, worked examples, and self-checking practice with progress kept
+locally in your browser.
 
-First, run the development server:
+## What it is
+
+MathRefresher is a set of short lessons (fractions, algebra, exponents and
+roots, logarithms, trigonometry, calculus, statistics) paired with practice
+sessions that generate fresh, randomized questions every time. There's no
+backend and no account: progress is tracked with `localStorage` only.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org/) (App Router, React 19, TypeScript)
+- [Tailwind CSS v4](https://tailwindcss.com/) (CSS-first config, no
+  `tailwind.config.js`)
+- [KaTeX](https://katex.org/) for math rendering
+
+## Quickstart
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build   # production build
+npm run start   # run the production build
+npm run lint    # eslint
+```
 
-## Learn More
+> Note: this repo does not currently define a `typecheck` script. Add
+> `"typecheck": "tsc --noEmit"` to `package.json`'s `scripts` to check types
+> without a full build.
 
-To learn more about Next.js, take a look at the following resources:
+## Project layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/                    routes (App Router)
+    topics/[topic]/                     topic overview
+    topics/[topic]/lessons/[lesson]/    a single lesson
+    topics/[topic]/practice/[set]/      a practice session
+  components/             UI components (Tex, LessonBlocks, PracticeSession, ...)
+  content/
+    types.ts              the content contract (Topic, Lesson, Question, ...)
+    registry.ts            registers every topic — the only file routes read from
+    topics/<slug>.ts        one file per topic, each exporting a Topic
+  lib/
+    accents.ts             per-topic Tailwind color tokens
+    answers.ts              normalizes and checks free-response answers
+    progress.ts              localStorage-backed progress hook
+    rng.ts                    deterministic PRNG used by practice generators
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Adding a topic
 
-## Deploy on Vercel
+Topics are plain data — adding one never requires touching a route, a
+component, or the layout.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Create `src/content/topics/<slug>.ts` exporting a `Topic` (see
+   `src/content/types.ts` for the shape):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```ts
+   import type { Topic } from "../types";
+
+   export const myTopic: Topic = {
+     slug: "my-topic",
+     title: "My Topic",
+     blurb: "One sentence for the topic card.",
+     icon: "📐",
+     accent: "sky", // must be a key in src/lib/accents.ts
+     order: 100,
+     status: "ready", // or "coming-soon"
+     lessons: [
+       {
+         slug: "intro",
+         title: "Introduction",
+         summary: "One sentence for the lesson list.",
+         minutes: 5,
+         blocks: [{ kind: "text", content: "Welcome to $my\\ topic$." }],
+       },
+     ],
+     practice: [
+       // see "Adding a practice generator" below
+     ],
+   };
+   ```
+
+2. Register it in `src/content/registry.ts`: import it and add it to the
+   `TOPICS` array.
+
+3. Done. `READY_TOPICS`, the home page grid, the roadmap section, static
+   params for every route, and progress tracking all pick it up automatically.
+
+## Adding a practice generator
+
+A `PracticeSet` looks like:
+
+```ts
+{
+  id: "warmup",
+  title: "Warm-up",
+  difficulty: 1, // 1 = warm-up, 2 = standard, 3 = stretch
+  generate: (rng) => {
+    const a = rng.int(2, 12);
+    const b = rng.nonZeroInt(2, 12);
+    return {
+      id: `warmup-${a}-${b}`,
+      prompt: `What is $${a} \\times ${b}$?`,
+      answer: String(a * b),
+      explanation: [{ text: `${a} times ${b} is ${a * b}.` }],
+    };
+  },
+}
+```
+
+Rules for `generate`:
+
+- **Must be pure.** The same `Rng` call sequence must always produce the same
+  question — this is what lets a session be reproduced from its seed.
+- **Only use the injected `Rng`.** Never call `Math.random` directly; use
+  `rng.next()`, `rng.int()`, `rng.nonZeroInt()`, `rng.pick()`, and
+  `rng.shuffle()` instead.
+- Give each generated `Question` a stable-enough `id` for the current session
+  (it's used as a React key).
+- For multiple-choice questions, put the correct value in both `choices` and
+  `answer`. Shuffle order is the generator's job — components render
+  `choices` in the order given.
+- For free-response questions, list alternate accepted spellings (e.g.
+  `"0.5"`, `".5"`) in `accepts`.
+
+## Deploy to Vercel
+
+This is a standard Next.js app — push to a Git repo and
+[import it on Vercel](https://vercel.com/new), or run `vercel deploy` from the
+CLI. No environment variables or backend services are required.

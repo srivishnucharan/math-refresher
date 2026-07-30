@@ -22,12 +22,18 @@ export function TopicCard({ topic }: { topic: Topic }) {
       <h3 className="mt-3 text-lg font-semibold text-slate-100">{topic.title}</h3>
       <p className="mt-1 text-sm leading-relaxed text-slate-400">{topic.blurb}</p>
       <div className="mt-4 flex gap-4 text-xs text-slate-500">
-        <span>
-          {lessonCount} lesson{lessonCount === 1 ? "" : "s"}
-        </span>
-        <span>
-          {practiceCount} practice set{practiceCount === 1 ? "" : "s"}
-        </span>
+        {topic.status === "ready" ? (
+          <>
+            <span>
+              {lessonCount} lesson{lessonCount === 1 ? "" : "s"}
+            </span>
+            <span>
+              {practiceCount} practice set{practiceCount === 1 ? "" : "s"}
+            </span>
+          </>
+        ) : (
+          <span>Planned for a future release</span>
+        )}
       </div>
     </>
   );

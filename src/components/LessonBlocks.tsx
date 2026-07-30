@@ -46,7 +46,9 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
             <Tex tex={block.tex} block />
           </div>
           {block.caption && (
-            <figcaption className="text-sm text-slate-400">{block.caption}</figcaption>
+            <figcaption className="text-sm text-slate-400">
+              <RichText content={block.caption} />
+            </figcaption>
           )}
         </figure>
       );
@@ -55,7 +57,11 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
       const style = CALLOUT_STYLES[block.tone];
       return (
         <div className={`rounded-lg border px-4 py-3 ${style}`}>
-          {block.title && <p className="mb-1 font-semibold">{block.title}</p>}
+          {block.title && (
+            <p className="mb-1 font-semibold">
+              <RichText content={block.title} />
+            </p>
+          )}
           <div className="leading-relaxed">
             <RichText content={block.content} />
           </div>
@@ -66,7 +72,11 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
     case "steps":
       return (
         <div className="space-y-3">
-          {block.title && <h3 className="font-semibold text-slate-100">{block.title}</h3>}
+          {block.title && (
+            <h3 className="font-semibold text-slate-100">
+              <RichText content={block.title} />
+            </h3>
+          )}
           <ol className="list-decimal space-y-3 pl-5">
             {block.steps.map((step, index) => (
               <li key={index} className="text-slate-200">
@@ -126,7 +136,9 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
             </table>
           </div>
           {block.caption && (
-            <figcaption className="text-sm text-slate-400">{block.caption}</figcaption>
+            <figcaption className="text-sm text-slate-400">
+              <RichText content={block.caption} />
+            </figcaption>
           )}
         </figure>
       );

@@ -38,7 +38,7 @@ export default async function PracticePage({ params }: PracticePageProps) {
         <h1 className="text-2xl font-bold text-slate-50">{set.title}</h1>
         <p className="mt-1 text-sm text-slate-400">{topic.title} practice</p>
       </div>
-      <PracticeSession topicSlug={topic.slug} set={set} />
+      <PracticeSession topicSlug={topic.slug} setId={set.id} />
     </div>
   );
 }

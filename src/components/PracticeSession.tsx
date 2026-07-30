@@ -1,16 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { PracticeSet, Question } from "@/content/types";
+import { getPracticeSet } from "@/content/registry";
 import { createRng, randomSeed } from "@/lib/rng";
 import { isCorrect } from "@/lib/answers";
 import { useProgress } from "@/lib/progress";
 import { RichText, Tex } from "@/components/Tex";
 
+/**
+ * The set is resolved here rather than passed in as a prop: a `PracticeSet`
+ * carries a `generate` function, and functions are not serializable across the
+ * server/client boundary. The server page passes plain ids instead.
+ */
 interface PracticeSessionProps {
   topicSlug: string;
-  set: PracticeSet;
+  setId: string;
   questionCount?: number;
 }
 
@@ -23,8 +29,13 @@ function generateQuestions(set: PracticeSet, count: number): Question[] {
   return questions;
 }
 
-export function PracticeSession({ topicSlug, set, questionCount = 8 }: PracticeSessionProps) {
+export function PracticeSession({ topicSlug, setId, questionCount = 8 }: PracticeSessionProps) {
   const { recordPractice } = useProgress();
+
+  const set = useMemo<PracticeSet | undefined>(
+    () => getPracticeSet(topicSlug, setId)?.set,
+    [topicSlug, setId],
+  );
 
   const [questions, setQuestions] = useState<Question[] | null>(null);
   const [index, setIndex] = useState(0);
@@ -36,6 +47,7 @@ export function PracticeSession({ topicSlug, set, questionCount = 8 }: PracticeS
   const [recorded, setRecorded] = useState(false);
 
   const startSession = useCallback(() => {
+    if (!set) return;
     setQuestions(generateQuestions(set, questionCount));
     setIndex(0);
     setInputValue("");
@@ -93,10 +105,10 @@ export function PracticeSession({ topicSlug, set, questionCount = 8 }: PracticeS
 
   useEffect(() => {
     if (finished && !recorded && questions) {
-      recordPractice(`${topicSlug}/${set.id}`, { correct: correctCount, total: questions.length });
+      recordPractice(`${topicSlug}/${setId}`, { correct: correctCount, total: questions.length });
       setRecorded(true);
     }
-  }, [finished, recorded, questions, recordPractice, topicSlug, set.id, correctCount]);
+  }, [finished, recorded, questions, recordPractice, topicSlug, setId, correctCount]);
 
   if (!questions) {
     return <p className="text-slate-400">Generating questions…</p>;
