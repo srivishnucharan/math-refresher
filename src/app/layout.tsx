@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mathrefresher.vercel.app"),
+  metadataBase: new URL("https://math-refresher.vercel.app"),
   title: {
     template: "%s · MathRefresher",
     default: "MathRefresher — refresh your maths, one topic at a time",

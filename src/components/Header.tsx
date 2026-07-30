@@ -14,9 +14,8 @@ export function Header() {
           >
             Roadmap
           </Link>
-          {/* TODO: point this at the real repository URL once published. */}
           <a
-            href="https://github.com/"
+            href="https://github.com/srivishnucharan/math-refresher"
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"

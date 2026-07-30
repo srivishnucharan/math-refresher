@@ -4,12 +4,19 @@ A calm, dark study site for refreshing school and college maths — short
 lessons, worked examples, and self-checking practice with progress kept
 locally in your browser.
 
+**Live:** <https://math-refresher.vercel.app>
+
 ## What it is
 
-MathRefresher is a set of short lessons (fractions, algebra, exponents and
-roots, logarithms, trigonometry, calculus, statistics) paired with practice
-sessions that generate fresh, randomized questions every time. There's no
-backend and no account: progress is tracked with `localStorage` only.
+MathRefresher is a set of short lessons paired with practice sessions that
+generate fresh, randomized questions every time. There's no backend and no
+account: progress is tracked with `localStorage` only.
+
+Available now: **Fractions & Decimals**, **Algebra Basics**, **Exponents &
+Roots**, **Logarithms** — 12 lessons and 8 practice sets.
+
+On the roadmap (registered as `coming-soon` topics, so they already appear on
+the home page): **Trigonometry**, **Calculus**, **Statistics**.
 
 ## Stack
 
@@ -30,14 +37,13 @@ Open [http://localhost:3000](http://localhost:3000).
 Other scripts:
 
 ```bash
-npm run build   # production build
-npm run start   # run the production build
-npm run lint    # eslint
+npm run build     # production build
+npm run start     # run the production build
+npm run lint      # eslint
+npm run typecheck # tsc --noEmit
 ```
 
-> Note: this repo does not currently define a `typecheck` script. Add
-> `"typecheck": "tsc --noEmit"` to `package.json`'s `scripts` to check types
-> without a full build.
+CI runs `typecheck`, `lint` and `build` on every push and pull request.
 
 ## Project layout
 
