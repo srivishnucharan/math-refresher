@@ -6,7 +6,7 @@ export const statistics: Topic = {
   blurb: "Mean, median and spread, probability basics, and how to read a distribution without being misled.",
   icon: "🎲",
   accent: "cyan",
-  order: 70,
+  order: 170,
   status: "coming-soon",
   prerequisites: ["algebra-basics"],
   lessons: [],

@@ -12,8 +12,24 @@ MathRefresher is a set of short lessons paired with practice sessions that
 generate fresh, randomized questions every time. There's no backend and no
 account: progress is tracked with `localStorage` only.
 
-Available now: **Fractions & Decimals**, **Algebra Basics**, **Exponents &
-Roots**, **Logarithms** — 12 lessons and 8 practice sets.
+Most of the content is a port of a 13-sheet "Maths Basics" quick-reference
+deck, kept in the deck's own order and using its own methods — including the
+Vedic ones (Nikhilam, Ūrdhva-Tiryagbhyām, Ekādhikena Pūrvena) and casting out
+nines for checking.
+
+Available now, in sheet order:
+
+| # | Topic | | # | Topic |
+|---|---|---|---|---|
+| 01 | Fast Addition | | 08 | Exponents & Roots |
+| 02 | Fast Subtraction | | 09 | Squares, Square Roots & Cube Roots |
+| 03 | Fast Multiplication | | 10 | HCF & LCM |
+| 04 | Fast Division | | 11 | Percentages |
+| 05 | Divisibility Rules | | 12 | Mensuration — Area & Perimeter |
+| 06 | The Number System | | 13 | Triangles |
+| 07 | Fractions & Decimals | | | |
+
+Plus two topics outside the deck: **Algebra Basics** and **Logarithms**.
 
 On the roadmap (registered as `coming-soon` topics, so they already appear on
 the home page): **Trigonometry**, **Calculus**, **Statistics**.

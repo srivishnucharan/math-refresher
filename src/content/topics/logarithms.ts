@@ -338,7 +338,7 @@ export const logarithms: Topic = {
   blurb: "Logs as inverse powers, the product/quotient/power rules, and solving exponential equations.",
   icon: "📈",
   accent: "emerald",
-  order: 40,
+  order: 140,
   status: "ready",
   prerequisites: ["exponents-and-roots"],
   lessons: [whatIsALogarithmLesson, logRulesLesson, solvingWithLogsLesson],

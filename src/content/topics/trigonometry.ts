@@ -6,7 +6,7 @@ export const trigonometry: Topic = {
   blurb: "Right triangles, the unit circle, sine and cosine waves, and the identities worth memorising.",
   icon: "📐",
   accent: "rose",
-  order: 50,
+  order: 150,
   status: "coming-soon",
   prerequisites: ["algebra-basics"],
   lessons: [],

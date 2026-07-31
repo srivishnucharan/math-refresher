@@ -1,8 +1,22 @@
 import type { Topic } from "./types";
 
+// Ported from the "Maths Basics — 13 Sheets" quick-reference deck, in sheet order.
+import { fastAddition } from "./topics/fast-addition";
+import { fastSubtraction } from "./topics/fast-subtraction";
+import { fastMultiplication } from "./topics/fast-multiplication";
+import { fastDivision } from "./topics/fast-division";
+import { divisibilityRules } from "./topics/divisibility-rules";
+import { numberSystem } from "./topics/number-system";
 import { fractions } from "./topics/fractions";
-import { algebraBasics } from "./topics/algebra-basics";
 import { exponentsAndRoots } from "./topics/exponents-and-roots";
+import { squaresAndRoots } from "./topics/squares-and-roots";
+import { hcfAndLcm } from "./topics/hcf-and-lcm";
+import { percentages } from "./topics/percentages";
+import { mensuration } from "./topics/mensuration";
+import { triangles } from "./topics/triangles";
+
+// Topics beyond the reference deck.
+import { algebraBasics } from "./topics/algebra-basics";
 import { logarithms } from "./topics/logarithms";
 import { trigonometry } from "./topics/trigonometry";
 import { calculus } from "./topics/calculus";
@@ -14,9 +28,20 @@ import { statistics } from "./topics/statistics";
  * other change. See README "Adding a topic".
  */
 export const TOPICS: Topic[] = [
+  fastAddition,
+  fastSubtraction,
+  fastMultiplication,
+  fastDivision,
+  divisibilityRules,
+  numberSystem,
   fractions,
   algebraBasics,
   exponentsAndRoots,
+  squaresAndRoots,
+  hcfAndLcm,
+  percentages,
+  mensuration,
+  triangles,
   logarithms,
   trigonometry,
   calculus,

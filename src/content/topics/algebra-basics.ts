@@ -388,7 +388,7 @@ export const algebraBasics: Topic = {
   blurb: "Expressions, linear equations, and the geometry of straight lines",
   icon: "🧮",
   accent: "violet",
-  order: 20,
+  order: 75,
   status: "ready",
   prerequisites: ["fractions"],
   lessons: [variablesAndExpressions, solvingLinearEquations, linesAndSlope],

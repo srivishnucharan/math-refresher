@@ -355,7 +355,7 @@ export const fractions: Topic = {
   blurb: "Numerators, denominators, common denominators, and the fraction–decimal–percent bridge",
   icon: "🍕",
   accent: "sky",
-  order: 10,
+  order: 70,
   status: "ready",
   prerequisites: undefined,
   lessons: [whatIsAFraction, addingAndSubtracting, multiplyingDividingAndDecimals],

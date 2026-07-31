@@ -461,7 +461,7 @@ export const exponentsAndRoots: Topic = {
   blurb: "Power rules, roots as fractional exponents, and scientific notation for very large or small numbers.",
   icon: "⚡",
   accent: "amber",
-  order: 30,
+  order: 80,
   status: "ready",
   prerequisites: ["algebra-basics"],
   lessons: [powerRulesLesson, rootsLesson, scientificNotationLesson],

@@ -6,7 +6,7 @@ export const calculus: Topic = {
   blurb: "Limits, derivatives and integrals — the mathematics of change, built on algebra, exponents and trig.",
   icon: "∫",
   accent: "indigo",
-  order: 60,
+  order: 160,
   status: "coming-soon",
   prerequisites: ["algebra-basics", "exponents-and-roots", "trigonometry"],
   lessons: [],
